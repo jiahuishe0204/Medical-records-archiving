@@ -1,0 +1,74 @@
+.original-card {
+  margin-top: 28rpx;
+}
+
+.original-image {
+  width: 100%;
+  border-radius: 18rpx;
+}
+
+.source-text {
+  margin-left: 10rpx;
+  color: #53714E;
+  font-size: 22rpx;
+}
+
+.original-value,
+.tag-hint {
+  margin-top: 6rpx;
+  color: #53714E;
+  font-size: 22rpx;
+}
+
+.restore-field {
+  margin-left: 12rpx;
+  color: #365A32;
+  text-decoration: underline;
+}
+
+.removable-tag {
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.removable-tag:active {
+  opacity: 0.72;
+  transform: scale(0.98);
+}
+
+.edit-button {
+  width: 100%;
+  margin-top: 22rpx;
+  padding: 18rpx 0;
+  border: 2rpx solid #53714E;
+}
+
+.text-button {
+  margin-top: 16rpx;
+  padding: 0;
+  color: #53714E;
+  font-size: 25rpx;
+  line-height: 1.5;
+  text-align: left;
+  background: transparent;
+}
+
+.editor-card {
+  margin-top: 20rpx;
+}
+
+.field-input {
+  height: 86rpx;
+  margin-top: 16rpx;
+  padding: 0 20rpx;
+  color: #365A32;
+  background: #F0EEE5;
+  border: 2rpx solid #BFC7B6;
+  border-radius: 14rpx;
+}
+
+.delete-button {
+  width: 100%;
+  margin-top: 24rpx;
+  padding: 24rpx 0;
+  border: 2rpx solid #53714E;
+}

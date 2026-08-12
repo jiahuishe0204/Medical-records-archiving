@@ -1,0 +1,39 @@
+.safety-card {
+  margin-top: 28rpx;
+}
+
+.scenario-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.scenario-row button {
+  flex: 1;
+  padding: 20rpx 0;
+  font-size: 27rpx;
+}
+
+.action-button {
+  width: 100%;
+  margin-top: 16rpx;
+  padding: 26rpx 0;
+}
+
+.controlled-card {
+  margin-top: 36rpx;
+}
+
+.controlled-demo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+.controlled-selection-hint {
+  margin-top: 16rpx;
+  color: #53714E;
+  font-size: 24rpx;
+  line-height: 1.6;
+}

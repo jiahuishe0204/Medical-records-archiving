@@ -1,0 +1,31 @@
+.lock-card {
+  margin-top: 28rpx;
+}
+
+.lock-title,
+.record-title {
+  font-weight: 700;
+}
+
+.import-button {
+  width: 100%;
+  margin-top: 24rpx;
+  padding: 26rpx 0;
+}
+
+.record-card {
+  margin-top: 16rpx;
+}
+
+.record-meta {
+  margin-top: 12rpx;
+  color: #53714E;
+  font-size: 25rpx;
+}
+
+.quick-nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}

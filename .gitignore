@@ -1,0 +1,49 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.temp/
+tmp/
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+secrets/
+credentials/
+project.private.config.json
+
+# Medical and personal data: never commit real user material
+private-data/
+patient-data/
+medical-records/
+uploads/
+exports/
+database_export-*.json
+*.dcm
+*.dicom
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+backups/
+
+# IDE and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+

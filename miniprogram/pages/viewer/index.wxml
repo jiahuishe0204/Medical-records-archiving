@@ -1,0 +1,47 @@
+<view class="page-shell" wx:if="{{record}}">
+  <view class="eyebrow">医院原件优先</view>
+  <view class="page-title">{{record.title}}</view>
+  <view class="page-subtitle">S0 原型只展示本地虚构资料状态，不生成任何报告解释。</view>
+
+  <view class="card">
+    <view class="record-title">资料信息</view>
+    <view class="record-meta">资料日期（{{record.dateContext || '性质待补充'}}）：{{record.date}} <text class="source-text">{{record.metadataSources.date.source}}</text></view>
+    <view wx:if="{{record.userSupplement.date}}" class="original-value">初始值（{{record.originalMetadataSources.date.source}}）：{{record.originalMetadata.date}} <text class="restore-field" data-field="date" bindtap="restoreField">恢复此项</text></view>
+    <view class="record-meta">机构/科室：{{record.hospital}} <text class="source-text">{{record.metadataSources.hospital.source}}</text></view>
+    <view wx:if="{{record.userSupplement.hospital}}" class="original-value">初始值（{{record.originalMetadataSources.hospital.source}}）：{{record.originalMetadata.hospital}} <text class="restore-field" data-field="hospital" bindtap="restoreField">恢复此项</text></view>
+    <view class="record-meta">资料类型：{{record.type}} <text class="source-text">{{record.metadataSources.type.source}}</text></view>
+    <view wx:if="{{record.userSupplement.type}}" class="original-value">初始值（{{record.originalMetadataSources.type.source}}）：{{record.originalMetadata.type}} <text class="restore-field" data-field="type" bindtap="restoreField">恢复此项</text></view>
+    <view class="record-meta">来源状态：{{record.source}}</view>
+    <view wx:if="{{record.tags.length}}">
+      <view class="tag removable-tag" wx:for="{{record.tags}}" wx:key="name" data-index="{{index}}" bindtap="confirmRemoveTag">{{item.source}} · {{item.category || '标签'}} · {{item.name}} ×</view>
+    </view>
+    <view wx:if="{{record.tags.length}}" class="tag-hint">点击标签仅移除分类，不会删除原件。</view>
+    <view wx:else class="status-note">暂无疾病或症状标签。资料仍可按时间和原件查看。</view>
+    <button class="secondary-button edit-button" bindtap="openEditor">更正资料信息</button>
+    <button wx:if="{{record.userSupplement.date || record.userSupplement.hospital || record.userSupplement.type}}" class="text-button" bindtap="clearSupplement">恢复全部初始值</button>
+  </view>
+
+  <view class="card editor-card" wx:if="{{showEditor}}">
+    <view class="record-title">补充或更正资料信息</view>
+    <view class="status-note">只填写需要修改的项目。保存后显示为“用户补充”，不会改写原件。</view>
+    <input class="field-input" placeholder="资料日期，例如 2026-03-15" value="{{editForm.date}}" data-field="date" bindinput="inputEdit" />
+    <input class="field-input" placeholder="机构/科室（如原件显示）" value="{{editForm.hospital}}" data-field="hospital" bindinput="inputEdit" />
+    <input class="field-input" placeholder="资料类型，例如 检验报告" value="{{editForm.type}}" data-field="type" bindinput="inputEdit" />
+    <view class="button-row">
+      <button class="secondary-button" bindtap="closeEditor">取消</button>
+      <button class="primary-button" bindtap="saveEdit">保存补充</button>
+    </view>
+  </view>
+
+  <view class="card original-card">
+    <image wx:if="{{record.localPath}}" class="original-image" src="{{record.localPath}}" mode="widthFix" />
+    <view wx:else class="file-placeholder">虚构资料<br />原件显示区域</view>
+  </view>
+
+  <view class="card">
+    <view class="record-title">S0 范围</view>
+    <view class="status-note">本阶段不提供导出、远程分享或报告解读。资料信息只在本次演示会话内存中；删除只作用于当前演示资料。原图片和微信临时文件由设备/微信管理，原型不能承诺系统级擦除。</view>
+  </view>
+
+  <button class="secondary-button delete-button" bindtap="confirmDelete">删除这份资料</button>
+</view>

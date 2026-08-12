@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/import/index",
+    "pages/controlled-viewer/index",
+    "pages/save/index",
+    "pages/timeline/index",
+    "pages/viewer/index",
+    "pages/materials/index",
+    "pages/privacy/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FAF6EE",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "病历收纳",
+    "backgroundColor": "#FAF6EE",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,25 @@
+<view class="page-shell">
+  <view class="eyebrow">本人设备现场展示</view>
+  <view class="page-title">准备就诊资料</view>
+  <view class="page-subtitle">只选择这次需要展示的原件。目录不是病情摘要。</view>
+
+  <view class="card selection-card" wx:for="{{records}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleRecord">
+    <view class="selection-mark {{selectedIds.indexOf(item.id) > -1 ? 'is-selected' : ''}}">{{selectedIds.indexOf(item.id) > -1 ? '已选' : '选择'}}</view>
+    <view class="record-title">{{item.date}} · {{item.type}}</view>
+    <view class="record-meta">{{item.hospital}}</view>
+  </view>
+
+  <button class="primary-button save-button" bindtap="createDirectory">生成资料目录（{{selectedIds.length}}）</button>
+
+  <view class="card" wx:if="{{showDirectory}}">
+    <view class="record-title">就诊材料目录</view>
+    <view class="status-note">仅作资料目录，不是病情总结。</view>
+    <view class="divider"></view>
+    <view wx:for="{{records}}" wx:key="id">
+      <view wx:if="{{selectedIds.indexOf(item.id) > -1}}" class="directory-row" data-id="{{item.id}}" bindtap="openRecord">
+        <view>{{item.date}} · {{item.hospital}}</view>
+        <view class="status-note">{{item.type}} · 查看原件</view>
+      </view>
+    </view>
+  </view>
+</view>

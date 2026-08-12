@@ -1,0 +1,22 @@
+<view class="page-shell" wx:if="{{localPath || isDemo}}">
+  <view class="eyebrow">受控本地检查</view>
+  <view class="page-title">仅查看原件</view>
+  <view class="page-subtitle">当前只显示一张图片；不生成日期、机构、资料类型、疾病标签或任何摘要。</view>
+
+  <view class="card safety-card">
+    <view class="record-title">本次检查范围</view>
+    <view class="status-note">不收纳、不上传、不接云端、不跨设备传输。单张图片不代表完整病历或完整报告；请勿录屏、截图、分享或在开发者工具中查看。</view>
+  </view>
+
+  <view class="card original-card">
+    <image wx:if="{{localPath}}" class="original-image" src="{{localPath}}" mode="widthFix" />
+    <view wx:else class="file-placeholder">内置虚构原件<br />仅用于 T-L01 页面检查</view>
+  </view>
+
+  <view class="card">
+    <view class="record-title">结束前请知晓</view>
+    <view class="status-note">本页面会清除原型内存中的图片引用，但不会删除你的相册原图，也不能承诺清除微信运行环境的临时文件。</view>
+  </view>
+
+  <button class="secondary-button finish-button" bindtap="finishCheck">结束本次查看</button>
+</view>

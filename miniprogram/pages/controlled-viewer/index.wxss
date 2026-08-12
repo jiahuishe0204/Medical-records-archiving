@@ -1,0 +1,16 @@
+.safety-card,
+.original-card {
+  margin-top: 28rpx;
+}
+
+.original-image {
+  width: 100%;
+  border-radius: 18rpx;
+}
+
+.finish-button {
+  width: 100%;
+  margin-top: 24rpx;
+  padding: 24rpx 0;
+  border: 2rpx solid #53714E;
+}

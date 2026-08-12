@@ -1,0 +1,20 @@
+<view class="page-shell">
+  <view class="eyebrow">S0 结构原型</view>
+  <view class="page-title">隐私与数据</view>
+  <view class="page-subtitle">默认私密；后续功能必须先完成数据流与权限审计。</view>
+
+  <view class="card">
+    <view class="record-title">当前原型范围</view>
+    <view class="status-note">不接云端、不接第三方 OCR、不创建分享链接、不记录原件文本到日志。请只使用虚构测试资料。</view>
+  </view>
+
+  <view class="card">
+    <view class="record-title">正式版本前必须完成</view>
+    <view class="status-note">数据流图、威胁模型、存储与删除策略、授权与二次验证、真实网络请求复核、用户权利流程。</view>
+  </view>
+
+  <view class="card">
+    <view class="record-title">真实病例测试</view>
+    <view class="status-note">仅在 T-R0 与 T-L01 受控测试门均通过后评估；不得把病例放进项目目录、Git、截图、日志或本对话。当前原型仍只允许虚构资料。</view>
+  </view>
+</view>

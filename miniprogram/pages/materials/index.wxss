@@ -1,0 +1,26 @@
+.selection-card {
+  position: relative;
+  padding-right: 122rpx;
+}
+
+.selection-mark {
+  position: absolute;
+  top: 28rpx;
+  right: 28rpx;
+  padding: 8rpx 13rpx;
+  color: #53714E;
+  font-size: 23rpx;
+  border: 2rpx solid #BFC7B6;
+  border-radius: 999rpx;
+}
+
+.selection-mark.is-selected {
+  color: #FAF6EE;
+  background: #365A32;
+  border-color: #365A32;
+}
+
+.directory-row {
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid #BFC7B6;
+}

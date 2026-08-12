@@ -1,0 +1,34 @@
+<view class="page-shell">
+  <view class="eyebrow">按时间查看原件</view>
+  <view class="page-title">时间线</view>
+  <view class="page-subtitle">纵向浏览；当前节点快速停靠并展开。</view>
+
+  <scroll-view class="tag-filter" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view class="filter-row">
+      <view class="filter-chip {{!activeTag ? 'is-active' : ''}}" data-tag="" bindtap="selectTag">全部资料</view>
+      <view wx:for="{{tags}}" wx:key="*this" class="filter-chip {{activeTag === item ? 'is-active' : ''}}" data-tag="{{item}}" bindtap="selectTag">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <scroll-view class="timeline" scroll-y="true" enhanced="true">
+    <view wx:for="{{records}}" wx:key="id" class="timeline-item {{currentId === item.id ? 'is-current' : ''}}" data-id="{{item.id}}" bindtap="selectRecord">
+      <view class="date-axis">
+        <view>{{item.date}}</view>
+        <view class="date-context">{{item.dateContext || '资料日期性质待补充'}}</view>
+        <view class="axis-dot"></view>
+        <view class="axis-line"></view>
+      </view>
+      <view class="timeline-card">
+        <view class="timeline-head">
+          <view class="tag" wx:for="{{item.tags}}" wx:key="name">{{item.category || '标签'}} · {{item.name}}</view>
+          <view class="hospital-name">{{item.hospital}}</view>
+        </view>
+        <view class="timeline-detail" wx:if="{{currentId === item.id}}">
+          <view>{{item.type}} · {{item.source}}</view>
+          <button class="secondary-button viewer-button" data-id="{{item.id}}" bindtap="openRecord">查看原件</button>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{!records.length}}" class="card empty-filter">该标签下暂时没有资料。</view>
+  </scroll-view>
+</view>
