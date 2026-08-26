@@ -1,0 +1,99 @@
+.scope-card {
+  background: #E6E6DB;
+}
+
+.result-card {
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.result-running {
+  border-color: #53714E;
+}
+
+.result-passed {
+  background: #E6E6DB;
+  border-color: #365A32;
+}
+
+.result-failed {
+  border-color: #365A32;
+}
+
+.result-heading {
+  color: #365A32;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72rpx;
+  border-bottom: 2rpx solid #BFC7B6;
+}
+
+.check-row:last-child {
+  border-bottom: 0;
+}
+
+.check-label {
+  color: #53714E;
+  font-size: 26rpx;
+}
+
+.check-result {
+  min-width: 104rpx;
+  color: #53714E;
+  font-size: 25rpx;
+  text-align: right;
+}
+
+.check-passed {
+  color: #365A32;
+  font-weight: 700;
+}
+
+.run-button {
+  width: 100%;
+  margin-top: 24rpx;
+  padding: 22rpx 24rpx;
+}
+
+.worker-card {
+  margin-top: 24rpx;
+}
+
+.calibration-card {
+  margin-top: 24rpx;
+}
+
+.worker-passed {
+  background: #E6E6DB;
+  border-color: #365A32;
+}
+
+.worker-status {
+  margin-top: 18rpx;
+  color: #365A32;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.calibration-completed {
+  background: #E6E6DB;
+  border-color: #365A32;
+}
+
+.calibration-detail {
+  margin-top: 12rpx;
+  color: #53714E;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.worker-button {
+  width: 100%;
+  margin-top: 20rpx;
+  padding: 18rpx 24rpx;
+}

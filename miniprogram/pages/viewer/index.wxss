@@ -26,13 +26,38 @@
   text-decoration: underline;
 }
 
-.removable-tag {
+.source-tag {
+  gap: 14rpx;
   transition: transform 120ms ease, opacity 120ms ease;
 }
 
-.removable-tag:active {
+.source-tag:active {
   opacity: 0.72;
   transform: scale(0.98);
+}
+
+.remove-tag-action {
+  padding-left: 12rpx;
+  border-left: 2rpx solid #BFC7B6;
+  text-decoration: underline;
+}
+
+.original-page + .original-page {
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx solid #BFC7B6;
+}
+
+.page-number {
+  margin-bottom: 12rpx;
+  color: #53714E;
+  font-size: 23rpx;
+}
+
+.document-button {
+  width: 100%;
+  margin-top: 20rpx;
+  padding: 22rpx 0;
 }
 
 .edit-button {

@@ -7,8 +7,12 @@
     "pages/timeline/index",
     "pages/viewer/index",
     "pages/materials/index",
-    "pages/privacy/index"
+    "pages/material-directory/index",
+    "pages/privacy/index",
+    "pages/vault-lab/index",
+    "pages/vault-prototype/index"
   ],
+  "workers": "workers",
   "window": {
     "navigationBarBackgroundColor": "#FAF6EE",
     "navigationBarTextStyle": "black",

@@ -1,0 +1,47 @@
+<view class="page-shell">
+  <view class="eyebrow">本人设备现场展示</view>
+  <view class="page-title">就诊材料目录</view>
+  <view class="page-subtitle">仅列出你刚才选择的原件；这是资料目录，不是病情摘要。</view>
+
+  <view class="card directory-card" wx:for="{{directoryRecords}}" wx:key="id">
+    <view class="record-title">{{item.date}} · {{item.hospital}}</view>
+    <view class="record-meta">{{item.type}}</view>
+    <view class="directory-actions">
+      <button class="secondary-button compact-button" data-id="{{item.id}}" bindtap="openRecord">查看资料信息</button>
+      <button class="primary-button compact-button" data-id="{{item.id}}" bindtap="startPresentation">现场展示原件</button>
+    </view>
+  </view>
+
+  <view wx:if="{{!directoryRecords.length}}" class="card empty-state">
+    <view class="record-title">目录中没有资料</view>
+    <view class="status-note">返回上一页，点按资料卡片后再生成目录。</view>
+  </view>
+
+  <view wx:if="{{currentPresentation}}" class="presentation-overlay">
+    <view class="presentation-toolbar">
+      <view>
+        <view class="record-title">现场展示原件</view>
+        <view class="status-note">第 {{presentationIndex + 1}} / {{presentationRecords.length}} 份</view>
+      </view>
+      <button class="secondary-button exit-button" bindtap="exitPresentation">退出</button>
+    </view>
+    <scroll-view class="presentation-original" scroll-y="true" enhanced="true">
+      <view class="presentation-meta">{{currentPresentation.date}} · {{currentPresentation.hospital}} · {{currentPresentation.type}}</view>
+      <view wx:if="{{currentPresentation.pages.length}}">
+        <view wx:for="{{currentPresentation.pages}}" wx:key="*this" class="presentation-page">
+          <view class="status-note">第 {{index + 1}} / {{currentPresentation.pages.length}} 页</view>
+          <image class="presentation-image" src="{{item}}" mode="widthFix" />
+        </view>
+      </view>
+      <view wx:elif="{{currentPresentation.documentPath}}" class="presentation-document">
+        <view class="file-placeholder">PDF 原件<br />使用本机文档查看器打开</view>
+        <button class="primary-button document-button" bindtap="openPresentationDocument">打开 PDF 原件</button>
+      </view>
+      <view wx:else class="file-placeholder">虚构资料<br />原件显示区域</view>
+    </scroll-view>
+    <view class="presentation-controls">
+      <button class="secondary-button" disabled="{{presentationIndex === 0}}" data-offset="-1" bindtap="movePresentation">上一份</button>
+      <button class="primary-button" disabled="{{presentationIndex + 1 === presentationRecords.length}}" data-offset="1" bindtap="movePresentation">下一份</button>
+    </view>
+  </view>
+</view>

@@ -10,13 +10,13 @@
     </view>
   </scroll-view>
 
-  <scroll-view class="timeline" scroll-y="true" enhanced="true">
-    <view wx:for="{{records}}" wx:key="id" class="timeline-item {{currentId === item.id ? 'is-current' : ''}}" data-id="{{item.id}}" bindtap="selectRecord">
+  <scroll-view class="timeline" scroll-y="true" enhanced="true" scroll-with-animation="true" scroll-into-view="{{scrollIntoView}}" bindscroll="onTimelineScroll">
+    <view wx:for="{{records}}" wx:key="id" id="record-{{item.id}}" class="timeline-item {{currentId === item.id ? 'is-current' : ''}}" data-id="{{item.id}}" bindtap="selectRecord">
       <view class="date-axis">
         <view>{{item.date}}</view>
         <view class="date-context">{{item.dateContext || '资料日期性质待补充'}}</view>
         <view class="axis-dot"></view>
-        <view class="axis-line"></view>
+        <view wx:if="{{index + 1 < records.length}}" class="axis-line"></view>
       </view>
       <view class="timeline-card">
         <view class="timeline-head">
@@ -25,7 +25,7 @@
         </view>
         <view class="timeline-detail" wx:if="{{currentId === item.id}}">
           <view>{{item.type}} · {{item.source}}</view>
-          <button class="secondary-button viewer-button" data-id="{{item.id}}" bindtap="openRecord">查看原件</button>
+          <button class="secondary-button viewer-button" data-id="{{item.id}}" catchtap="openRecord">查看原件</button>
         </view>
       </view>
     </view>

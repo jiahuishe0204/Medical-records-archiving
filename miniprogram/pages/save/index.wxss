@@ -26,6 +26,13 @@
   padding: 26rpx 0;
 }
 
+.primary-button[disabled],
+.secondary-button[disabled] {
+  color: #53714E;
+  background: #E6E6DB;
+  opacity: 0.72;
+}
+
 .mask {
   position: fixed;
   z-index: 10;

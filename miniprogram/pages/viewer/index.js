@@ -3,6 +3,8 @@ const app = getApp()
 Page({
   data: {
     record: null,
+    pages: [],
+    documentPath: '',
     showEditor: false,
     editForm: {
       date: '',
@@ -12,7 +14,13 @@ Page({
   },
 
   onLoad(options) {
-    this.setData({ record: app.getRecord(options.id) })
+    const record = app.getRecord(options.id)
+    const pages = record
+      ? (Array.isArray(record.localPaths) && record.localPaths.length
+        ? record.localPaths
+        : (record.localPath ? [record.localPath] : []))
+      : []
+    this.setData({ record, pages, documentPath: record ? (record.documentPath || '') : '' })
   },
 
   onShow() {
@@ -41,6 +49,19 @@ Page({
         wx.showToast({ title: '已删除资料', icon: 'success' })
         setTimeout(() => wx.navigateBack(), 350)
       }
+    })
+  },
+
+  openOriginalDocument() {
+    if (!this.data.documentPath || typeof wx.openDocument !== 'function') {
+      wx.showToast({ title: '当前环境无法打开 PDF', icon: 'none' })
+      return
+    }
+    wx.openDocument({
+      filePath: this.data.documentPath,
+      fileType: 'pdf',
+      showMenu: false,
+      fail: () => wx.showToast({ title: 'PDF 打开失败，请重试', icon: 'none' })
     })
   },
 
@@ -78,9 +99,15 @@ Page({
     const metadataSources = { ...(record.metadataSources || {}) }
     const originalMetadataSources = { ...(record.originalMetadataSources || {}) }
     const patch = {}
+    const emptyValues = {
+      date: '日期待补充',
+      hospital: '机构待补充',
+      type: '资料类型待补充'
+    }
     ;['date', 'hospital', 'type'].forEach((field) => {
-      const value = editForm[field].trim()
-      if (value) {
+      const inputValue = editForm[field].trim()
+      const value = inputValue || emptyValues[field]
+      if (value !== record[field]) {
         if (!originalMetadata[field]) {
           originalMetadata[field] = record[field]
         }
@@ -89,7 +116,10 @@ Page({
         }
         patch[field] = value
         userSupplement[field] = true
-        metadataSources[field] = { source: '用户补充', locator: '用户填写' }
+        metadataSources[field] = {
+          source: inputValue ? '用户补充' : '用户补充（已清空）',
+          locator: inputValue ? '用户填写' : '用户主动清空'
+        }
       }
     })
     const updatedRecord = app.updateRecord(record.id, {
@@ -157,6 +187,27 @@ Page({
         const updatedRecord = app.updateRecord(record.id, { tags })
         this.setData({ record: updatedRecord })
         wx.showToast({ title: '已移除分类标签', icon: 'success' })
+      }
+    })
+  },
+
+  viewTagSource(event) {
+    const { record } = this.data
+    const index = Number(event.currentTarget.dataset.index)
+    const tag = record && record.tags[index]
+    if (!tag) {
+      return
+    }
+    wx.showModal({
+      title: '标签来源',
+      content: `${tag.source}。定位说明：${tag.locator || '仅能回到当前原件，尚无页内定位。'}`,
+      confirmText: '查看原件',
+      cancelText: '关闭',
+      confirmColor: '#365A32',
+      success: (result) => {
+        if (result.confirm && typeof wx.pageScrollTo === 'function') {
+          wx.pageScrollTo({ selector: '#original-asset', duration: 160 })
+        }
       }
     })
   }

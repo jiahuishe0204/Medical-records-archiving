@@ -1,0 +1,59 @@
+<view class="page-shell">
+  <view class="eyebrow">V0 · 只使用固定虚构文字</view>
+  <view class="page-title">设备加密能力检查</view>
+  <view class="page-subtitle">不选择文件、不保存资料、不联网、不展示密钥。检查结果仅保留在当前页面内。</view>
+
+  <view class="card scope-card">
+    <view class="record-title">这不是保险箱启用页</view>
+    <view class="status-note">通过只代表本机可继续测试，不代表加密保险箱已经达到真实病历使用条件。</view>
+  </view>
+
+  <view class="card result-card result-{{status}}">
+    <view class="result-heading">{{statusText}}</view>
+    <view class="status-note">{{durationText}}</view>
+    <view class="divider"></view>
+    <view class="check-row" wx:for="{{checks}}" wx:key="id">
+      <view class="check-label">{{item.label}}</view>
+      <view class="check-result check-{{item.state}}">{{item.result}}</view>
+    </view>
+  </view>
+
+  <view class="card worker-card worker-{{workerStatus}}">
+    <view class="record-title">后台工作线程诊断</view>
+    <view class="status-note">只发送固定虚构消息，不运行 KDF，不生成密码、密钥或文件。用于判断后续是否能把耗时计算移出页面主线程。</view>
+    <view class="worker-status">{{workerStatusText}}</view>
+    <button class="secondary-button worker-button" loading="{{workerStatus === 'running'}}" disabled="{{workerStatus === 'running'}}" bindtap="runWorkerProbe">
+      <text wx:if="{{workerStatus === 'running'}}">正在检查</text>
+      <text wx:else>检查后台工作线程</text>
+    </button>
+  </view>
+
+  <view class="card calibration-card calibration-{{calibrationStatus}}">
+    <view class="record-title">固定低负载 Worker 校准</view>
+    <view class="status-note">只在后台使用固定虚构字节运行约为当前完整候选八分之一工作量的 scrypt。派生值不会传回页面；本结果不能作为正式安全参数。</view>
+    <view class="worker-status">{{calibrationStatusText}}</view>
+    <view class="calibration-detail">{{calibrationDurationText}}</view>
+    <view class="calibration-detail">{{calibrationHeartbeatText}}</view>
+    <button
+      class="secondary-button worker-button"
+      loading="{{calibrationStatus === 'running'}}"
+      disabled="{{workerStatus !== 'passed' || calibrationStatus === 'running' || calibrationAttempted}}"
+      bindtap="runWorkerCalibration"
+    >
+      <text wx:if="{{calibrationStatus === 'running'}}">正在校准</text>
+      <text wx:elif="{{calibrationAttempted}}">本页已完成一次尝试</text>
+      <text wx:else>运行一次低负载校准</text>
+    </button>
+  </view>
+
+  <button class="primary-button run-button" loading="{{status === 'running'}}" disabled="{{status === 'running' || fullKdfPaused}}" bindtap="runChecks">
+    <text wx:if="{{status === 'running'}}">正在检查</text>
+    <text wx:elif="{{fullKdfPaused}}">完整 KDF 检查已暂停</text>
+    <text wx:else>运行本机检查</text>
+  </button>
+
+  <view class="card">
+    <view class="record-title">结果如何使用</view>
+    <view class="status-note">本阶段只记录后台工作线程是否响应、低负载校准完成或超时、Worker 内耗时、页面响应和发热。完整 KDF 仍暂停；不要选择真实病历，也不要发布设备日志或任何密钥。</view>
+  </view>
+</view>

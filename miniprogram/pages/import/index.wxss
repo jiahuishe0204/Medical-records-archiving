@@ -4,11 +4,12 @@
 
 .scenario-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 16rpx;
 }
 
 .scenario-row button {
-  flex: 1;
+  flex: 1 1 190rpx;
   padding: 20rpx 0;
   font-size: 27rpx;
 }

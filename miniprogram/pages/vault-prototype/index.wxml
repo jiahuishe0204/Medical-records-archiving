@@ -1,0 +1,135 @@
+<view class="page-shell prototype-page">
+  <view class="eyebrow">V1 · 非持久化交互原型</view>
+  <view class="page-title">本机保险箱流程</view>
+  <view class="page-subtitle">只预演页面和失败状态；不接收真实密码，不生成密钥，不保存任何资料，离开页面即失效。</view>
+
+  <view wx:if="{{stage === states.NOTICE}}" class="stage-panel">
+    <view class="step-label">设置流程 1/4</view>
+    <view class="card boundary-card">
+      <view class="record-title">启用前只需了解三件事</view>
+      <view class="boundary-row"><text class="boundary-index">1</text><text>资料只保存在当前设备。</text></view>
+      <view class="boundary-row"><text class="boundary-index">2</text><text>卸载、清理微信数据、手机损坏或换机，资料可能永久丢失。</text></view>
+      <view class="boundary-row"><text class="boundary-index">3</text><text>本机恢复码只在本机文件仍存在时重设密码，不是备份。</text></view>
+    </view>
+    <view wx:if="{{statusMessage}}" class="feedback">{{statusMessage}}</view>
+    <button class="primary-button full-button" bindtap="continueFromNotice">继续查看流程</button>
+    <button class="secondary-button full-button" bindtap="leavePrototype">暂不启用</button>
+  </view>
+
+  <view wx:elif="{{stage === states.PASSWORD_RULES}}" class="stage-panel">
+    <view class="step-label">设置流程 2/4</view>
+    <view class="card">
+      <view class="record-title">设置解锁密码</view>
+      <view class="status-note">正式版本至少 10 个字符，可使用容易记住的长句。本原型不提供输入框，避免误收真实密码。</view>
+      <view class="scenario-grid">
+        <button class="scenario-button" data-scenario="six-digit" bindtap="tryPasswordScenario">模拟仅六位数字</button>
+        <button class="scenario-button" data-scenario="short" bindtap="tryPasswordScenario">模拟少于 10 字符</button>
+        <button class="scenario-button" data-scenario="long-phrase" bindtap="tryPasswordScenario">模拟合格长密码</button>
+      </view>
+      <view class="feedback {{passwordAccepted ? 'feedback-ok' : ''}}">{{passwordFeedback}}</view>
+    </view>
+    <button class="primary-button full-button" disabled="{{!passwordAccepted}}" bindtap="continueAfterPassword">继续</button>
+  </view>
+
+  <view wx:elif="{{stage === states.RECOVERY_NOTICE}}" class="stage-panel">
+    <view class="step-label">设置流程 3/4</view>
+    <view class="card">
+      <view class="record-title">保存本机恢复码</view>
+      <view class="status-note">下面只有固定演示字符，没有恢复能力。正式恢复码只显示一次，可离线抄写或保存到你信任的离线密码管理工具；不要发送给他人。</view>
+      <view class="demo-code" aria-label="固定无效演示恢复码">
+        <text wx:for="{{demoRecoveryGroups}}" wx:key="*this" class="demo-code-group">{{item}}</text>
+      </view>
+      <view class="warning-strip">只能重设本机密码；不能恢复已卸载、已清理、已损坏或换机后不存在的资料。</view>
+    </view>
+    <button class="primary-button full-button" bindtap="confirmRecoverySaved">我已了解，继续复核</button>
+  </view>
+
+  <view wx:elif="{{stage === states.RECOVERY_VERIFY}}" class="stage-panel">
+    <view class="step-label">设置流程 4/4</view>
+    <view class="card">
+      <view class="record-title">复核恢复边界</view>
+      <view class="status-note">请选择刚才固定演示码中的第 3 组。</view>
+      <view class="choice-row">
+        <button class="choice-button" data-group="2" bindtap="chooseRecoveryGroup">无效-02</button>
+        <button class="choice-button" data-group="3" bindtap="chooseRecoveryGroup">仅原型-03</button>
+        <button class="choice-button" data-group="4" bindtap="chooseRecoveryGroup">不可恢复-04</button>
+      </view>
+      <view class="feedback {{recoveryVerified ? 'feedback-ok' : ''}}">{{recoveryFeedback}}</view>
+    </view>
+    <button class="primary-button full-button" disabled="{{!recoveryVerified}}" bindtap="createPrototypeVault">创建空保险箱（模拟）</button>
+  </view>
+
+  <view wx:elif="{{stage === states.CREATING}}" class="stage-panel">
+    <view class="card centered-card">
+      <view class="pulse-mark"></view>
+      <view class="record-title">正在创建空保险箱</view>
+      <view class="status-note">这里只切换演示状态，不生成密钥或文件。</view>
+    </view>
+  </view>
+
+  <view wx:elif="{{stage === states.LOCKED}}" class="stage-panel">
+    <view class="card lock-card">
+      <view class="lock-mark">锁</view>
+      <view class="record-title">保险箱已锁定（模拟）</view>
+      <view class="status-note">锁定页不显示资料标题、医院、疾病标签、日期或缩略图。</view>
+      <view wx:if="{{statusMessage}}" class="feedback feedback-ok">{{statusMessage}}</view>
+    </view>
+    <button class="primary-button full-button" bindtap="simulateUnlockSuccess">模拟正确密码解锁</button>
+    <button class="secondary-button full-button" bindtap="simulateUnlockFailure">模拟无法解锁</button>
+    <button class="text-button" bindtap="startRecovery">使用本机恢复码重设密码</button>
+  </view>
+
+  <view wx:elif="{{stage === states.UNLOCK_ERROR}}" class="stage-panel">
+    <view class="card">
+      <view class="record-title">无法解锁</view>
+      <view class="status-note">请检查密码后重试。界面不区分密码错误、文件损坏或版本不支持。</view>
+    </view>
+    <button class="primary-button full-button" bindtap="retryUnlock">返回重试</button>
+    <button class="text-button" bindtap="startRecovery">使用本机恢复码重设密码</button>
+  </view>
+
+  <view wx:elif="{{stage === states.UNLOCKED_EMPTY}}" class="stage-panel">
+    <view class="card empty-card">
+      <view class="record-title">空保险箱已解锁（模拟）</view>
+      <view class="status-note">V1 只验证空结构，不提供真实资料导入、OCR、医学结论或 AI 摘要。</view>
+    </view>
+    <button class="primary-button full-button" bindtap="lockPrototype">立即锁定</button>
+    <button class="secondary-button full-button acceptance-button" bindtap="toggleFaults">{{showFaults ? '收起验收工具' : '验收工具：查看故障状态'}}</button>
+    <view wx:if="{{showFaults}}" class="card fault-card">
+      <view class="record-title">仅供本阶段验收：故障注入预览</view>
+      <view class="status-note">这些按钮只展示预期回退状态，不会制造或修改文件。</view>
+      <button class="scenario-button" data-fault="{{faults.RANDOM_UNAVAILABLE}}" bindtap="previewFault">安全随机数不可用</button>
+      <button class="scenario-button" data-fault="{{faults.CREATE_INTERRUPTED}}" bindtap="previewFault">创建过程被中断</button>
+      <button class="scenario-button" data-fault="{{faults.PASSWORD_CHANGE_INTERRUPTED}}" bindtap="previewFault">修改密码被中断</button>
+      <button class="scenario-button" bindtap="previewReadOnlyError">header 认证失败</button>
+      <view wx:if="{{faultResult}}" class="fault-result">
+        <view class="record-title">{{faultResult.title}}</view>
+        <view class="status-note">{{faultResult.message}}</view>
+        <view class="source-badge">稳定状态：{{faultResult.stableState}}</view>
+      </view>
+    </view>
+    <button class="text-button" bindtap="restartPrototype">从头查看流程</button>
+  </view>
+
+  <view wx:elif="{{stage === states.RECOVERY_RESET}}" class="stage-panel">
+    <view class="card">
+      <view class="record-title">重设本机解锁密码（模拟）</view>
+      <view class="status-note">只有本机保险箱文件仍存在时才可能生效；不是换机恢复，也不能恢复已丢失文件。</view>
+      <view wx:if="{{statusMessage}}" class="feedback">{{statusMessage}}</view>
+    </view>
+    <button class="primary-button full-button" bindtap="simulateRecoverySuccess">模拟正确恢复码</button>
+    <button class="secondary-button full-button" bindtap="simulateRecoveryFailure">模拟错误恢复码</button>
+  </view>
+
+  <view wx:elif="{{stage === states.READ_ONLY_ERROR}}" class="stage-panel">
+    <view class="card error-card">
+      <view class="record-title">保险箱暂时无法读取</view>
+      <view class="status-note">系统不会猜测、补造或覆盖现有资料。当前只提供非敏感编号：V1-DEMO-READONLY。</view>
+      <view wx:if="{{statusMessage}}" class="feedback">{{statusMessage}}</view>
+    </view>
+    <button wx:if="{{contractUnavailable}}" class="primary-button full-button" bindtap="leavePrototype">暂时退出原型</button>
+    <button wx:else class="primary-button full-button" bindtap="leaveReadOnlyError">返回锁定页</button>
+  </view>
+
+  <view class="prototype-footer">本页为流程原型，不代表加密保险箱已经启用或可用于真实病历。</view>
+</view>

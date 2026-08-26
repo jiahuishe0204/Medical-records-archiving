@@ -12,12 +12,17 @@
   <view class="scenario-row">
     <button class="{{scenario === 'complete' ? 'primary-button' : 'secondary-button'}}" data-scenario="complete" bindtap="chooseScenario">完整识别</button>
     <button class="{{scenario === 'incomplete' ? 'primary-button' : 'secondary-button'}}" data-scenario="incomplete" bindtap="chooseScenario">识别缺项</button>
+    <button class="{{scenario === 'unrecognized' ? 'primary-button' : 'secondary-button'}}" data-scenario="unrecognized" bindtap="chooseScenario">未识别</button>
   </view>
   <view class="status-note">当前：{{scenarioLabel}}</view>
 
   <view class="section-title">虚构资料演示</view>
-  <button class="primary-button action-button" bindtap="chooseImage">选择虚构图片并模拟识别</button>
+  <button class="primary-button action-button" bindtap="chooseFromCamera">拍摄虚构图片</button>
+  <button class="secondary-button action-button" bindtap="chooseFromAlbum">从相册选择虚构图片</button>
+  <button class="secondary-button action-button" bindtap="chooseFromChatImage">从微信聊天选择图片</button>
+  <button class="secondary-button action-button" bindtap="chooseFromChatPdf">从微信聊天选择 PDF</button>
   <button class="secondary-button action-button" bindtap="useDemo">使用内置虚构示例</button>
+  <view wx:if="{{importHint}}" class="controlled-selection-hint">{{importHint}}</view>
 
   <view class="card controlled-card">
     <view class="record-title">受控本地查看原件</view>

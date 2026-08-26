@@ -1,5 +1,6 @@
 # Dependencies and build output
 node_modules/
+miniprogram/miniprogram_npm/
 dist/
 build/
 coverage/
@@ -40,10 +41,13 @@ database_export-*.json
 *.bak
 backups/
 
+# Accidental nested copies and foreign workspaces (never commit)
+thingking journal/
+病历收纳/
+
 # IDE and OS files
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
 *.swp
-

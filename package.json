@@ -1,0 +1,14 @@
+{
+  "name": "medical-records-archiving",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local-first WeChat Mini Program prototype for organizing original medical records.",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "test": "node tests/s0_controlled_viewer.test.js && node tests/s1_mvp_acceptance.test.js && node tests/s2_sync_rules.test.js && node tests/vault_crypto_capability.test.js && node tests/vault_prototype_contract.test.js && node tests/vault_format_transaction_contract.test.js"
+  },
+  "dependencies": {
+    "@noble/ciphers": "1.3.0",
+    "@noble/hashes": "1.8.0"
+  }
+}

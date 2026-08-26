@@ -13,9 +13,12 @@
     <view wx:if="{{record.userSupplement.type}}" class="original-value">初始值（{{record.originalMetadataSources.type.source}}）：{{record.originalMetadata.type}} <text class="restore-field" data-field="type" bindtap="restoreField">恢复此项</text></view>
     <view class="record-meta">来源状态：{{record.source}}</view>
     <view wx:if="{{record.tags.length}}">
-      <view class="tag removable-tag" wx:for="{{record.tags}}" wx:key="name" data-index="{{index}}" bindtap="confirmRemoveTag">{{item.source}} · {{item.category || '标签'}} · {{item.name}} ×</view>
+      <view class="tag source-tag" wx:for="{{record.tags}}" wx:key="name" data-index="{{index}}" bindtap="viewTagSource">
+        <text>{{item.source}} · {{item.category || '标签'}} · {{item.name}}</text>
+        <text class="remove-tag-action" data-index="{{index}}" catchtap="confirmRemoveTag">移除</text>
+      </view>
     </view>
-    <view wx:if="{{record.tags.length}}" class="tag-hint">点击标签仅移除分类，不会删除原件。</view>
+    <view wx:if="{{record.tags.length}}" class="tag-hint">点击标签查看来源；“移除”只删除分类标签，不删除原件。</view>
     <view wx:else class="status-note">暂无疾病或症状标签。资料仍可按时间和原件查看。</view>
     <button class="secondary-button edit-button" bindtap="openEditor">更正资料信息</button>
     <button wx:if="{{record.userSupplement.date || record.userSupplement.hospital || record.userSupplement.type}}" class="text-button" bindtap="clearSupplement">恢复全部初始值</button>
@@ -33,8 +36,18 @@
     </view>
   </view>
 
-  <view class="card original-card">
-    <image wx:if="{{record.localPath}}" class="original-image" src="{{record.localPath}}" mode="widthFix" />
+  <view id="original-asset" class="card original-card">
+    <view wx:if="{{pages.length}}">
+      <view wx:for="{{pages}}" wx:key="*this" class="original-page">
+        <view class="page-number">第 {{index + 1}} / {{pages.length}} 页</view>
+        <image class="original-image" src="{{item}}" mode="widthFix" />
+      </view>
+    </view>
+    <view wx:elif="{{documentPath}}" class="document-original">
+      <view class="file-placeholder">PDF 原件<br />使用本机文档查看器打开</view>
+      <button class="primary-button document-button" bindtap="openOriginalDocument">打开 PDF 原件</button>
+      <view class="status-note">不创建外部链接；已关闭文档查看器菜单。临时文件仍由微信运行环境管理。</view>
+    </view>
     <view wx:else class="file-placeholder">虚构资料<br />原件显示区域</view>
   </view>
 

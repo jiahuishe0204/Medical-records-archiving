@@ -4,9 +4,12 @@
   <view class="page-subtitle">识别结果仅用于演示页面流程，不是 OCR 或医学判断。</view>
 
   <view class="card preview-card">
-    <image wx:if="{{draft.localPath}}" class="preview-image" src="{{draft.localPath}}" mode="aspectFit" />
+    <image wx:if="{{draft.assetKind !== 'pdf' && draft.localPath}}" class="preview-image" src="{{draft.localPath}}" mode="aspectFit" />
+    <view wx:elif="{{draft.assetKind === 'pdf'}}" class="file-placeholder">PDF 原件<br />将在本机文档查看器中打开</view>
     <view wx:else class="file-placeholder">虚构资料<br />原件预览</view>
     <view class="record-title">{{draft.title}}</view>
+    <view wx:if="{{draft.assetKind === 'pdf'}}" class="status-note">PDF 页数由本机文档查看器显示；本原型不上传或转换文件。</view>
+    <view wx:else class="status-note">共 {{draft.pageCount || 1}} 页；多页按选择顺序作为同一份资料保存。</view>
   </view>
 
   <view class="card" wx:if="{{!isIncomplete}}">
@@ -17,18 +20,18 @@
   </view>
 
   <view class="card" wx:else>
-    <view class="record-title">部分资料未识别完整</view>
+    <view class="record-title">{{draft.scenario === 'unrecognized' ? '未识别到可用资料信息' : '部分资料未识别完整'}}</view>
     <view class="status-note">你可以直接保存，也可以只补充自己知道的信息。</view>
   </view>
 
-  <button class="primary-button save-button" wx:if="{{!isIncomplete}}" bindtap="saveDirect">加入本次演示</button>
+  <button class="primary-button save-button" wx:if="{{!isIncomplete}}" disabled="{{isSaving}}" bindtap="saveDirect">{{isSaving ? '正在保存…' : '加入本次演示'}}</button>
 
   <view class="mask" wx:if="{{showPrompt}}">
     <view class="prompt-card">
       <view class="record-title">要现在整理吗？</view>
       <view class="status-note">部分资料未识别完整。现在整理后更容易按资料日期和机构/科室找到它。</view>
       <view class="button-row">
-        <button class="secondary-button" bindtap="saveDirect">直接保存</button>
+        <button class="secondary-button" disabled="{{isSaving}}" bindtap="saveDirect">直接保存</button>
         <button class="primary-button" bindtap="beginOrganize">现在整理</button>
       </view>
     </view>
@@ -41,6 +44,6 @@
     <input class="field-input" placeholder="机构/科室（如原件显示）" data-field="hospital" bindinput="inputField" />
     <input class="field-input" placeholder="资料类型，例如 检验报告" data-field="type" bindinput="inputField" />
     <input class="field-input" placeholder="疾病或症状标签" data-field="tag" bindinput="inputField" />
-    <button class="primary-button save-button" bindtap="saveWithOrganizer">加入本次演示</button>
+    <button class="primary-button save-button" disabled="{{isSaving}}" bindtap="saveWithOrganizer">{{isSaving ? '正在保存…' : '加入本次演示'}}</button>
   </view>
 </view>

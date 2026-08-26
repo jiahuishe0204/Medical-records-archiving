@@ -4,8 +4,8 @@
   <view class="page-subtitle">保存原件，按标签和时间找到它。</view>
 
   <view class="card lock-card">
-    <view class="lock-title">默认私密</view>
-    <view class="status-note">此原型不上传资料、不接云端或 OCR 服务，资料信息只保存在当前运行内存。请仅使用虚构测试资料；原图片和微信临时文件由设备/微信管理，原型不能承诺系统级擦除。</view>
+    <view class="lock-title">当前版本</view>
+    <view class="status-note">不上传资料，只在本次使用中临时处理。请仅使用虚构测试资料。</view>
   </view>
 
   <button class="primary-button import-button" bindtap="goImport">＋ 收纳一份资料</button>
@@ -21,7 +21,7 @@
   </view>
   <view wx:else class="card">
     <view>还没有资料。</view>
-    <view class="status-note">先收纳一份报告，之后就能按问题和时间找到它。</view>
+    <view class="status-note">先收纳一份资料，之后就能按问题和时间找到它。</view>
   </view>
 
   <view class="quick-nav">

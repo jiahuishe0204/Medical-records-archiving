@@ -1,0 +1,185 @@
+.prototype-page {
+  padding-bottom: 72rpx;
+}
+
+.stage-panel {
+  margin-top: 24rpx;
+}
+
+.step-label {
+  margin-bottom: 12rpx;
+  color: #53714E;
+  font-size: 24rpx;
+  text-align: right;
+}
+
+.boundary-card {
+  background: #E6E6DB;
+}
+
+.boundary-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18rpx;
+  margin-top: 22rpx;
+  color: #53714E;
+  font-size: 27rpx;
+  line-height: 1.65;
+}
+
+.boundary-index {
+  flex: 0 0 44rpx;
+  height: 44rpx;
+  color: #FAF6EE;
+  line-height: 44rpx;
+  text-align: center;
+  background: #365A32;
+  border-radius: 999rpx;
+}
+
+.full-button {
+  width: 100%;
+  margin-top: 20rpx;
+  padding: 22rpx 24rpx;
+}
+
+.primary-button[disabled] {
+  color: #53714E;
+  background: #BFC7B6;
+}
+
+.scenario-grid {
+  display: grid;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.scenario-button,
+.choice-button {
+  padding: 18rpx 20rpx;
+  color: #365A32;
+  background: #E6E6DB;
+  border: 2rpx solid #BFC7B6;
+}
+
+.feedback {
+  margin-top: 22rpx;
+  padding: 18rpx 20rpx;
+  color: #53714E;
+  font-size: 25rpx;
+  line-height: 1.55;
+  background: #F0EEE5;
+  border-radius: 14rpx;
+}
+
+.feedback-ok {
+  color: #365A32;
+  border: 2rpx solid #BFC7B6;
+}
+
+.demo-code {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14rpx;
+  margin-top: 24rpx;
+  padding: 22rpx;
+  background: #E6E6DB;
+  border-radius: 18rpx;
+}
+
+.demo-code-group {
+  color: #365A32;
+  font-size: 27rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.warning-strip {
+  margin-top: 22rpx;
+  padding: 18rpx;
+  color: #365A32;
+  font-size: 25rpx;
+  line-height: 1.55;
+  border: 2rpx solid #BFC7B6;
+  border-radius: 16rpx;
+}
+
+.choice-row {
+  display: grid;
+  gap: 14rpx;
+  margin-top: 24rpx;
+}
+
+.centered-card,
+.lock-card,
+.empty-card {
+  text-align: center;
+}
+
+.pulse-mark {
+  width: 40rpx;
+  height: 40rpx;
+  margin: 8rpx auto 24rpx;
+  background: #365A32;
+  border-radius: 999rpx;
+  animation: vault-pulse 160ms ease-out;
+}
+
+@keyframes vault-pulse {
+  from { transform: scale(0.8); opacity: 0.6; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.lock-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88rpx;
+  height: 88rpx;
+  margin: 0 auto 22rpx;
+  color: #FAF6EE;
+  font-size: 30rpx;
+  font-weight: 700;
+  background: #365A32;
+  border-radius: 999rpx;
+}
+
+.text-button {
+  width: 100%;
+  margin-top: 18rpx;
+  padding: 16rpx 20rpx;
+  color: #365A32;
+  background: #FAF6EE;
+}
+
+.fault-card {
+  background: #F0EEE5;
+}
+
+.acceptance-button {
+  color: #53714E;
+  background: #F0EEE5;
+}
+
+.fault-card .scenario-button {
+  width: 100%;
+  margin-top: 14rpx;
+}
+
+.fault-result {
+  margin-top: 22rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid #BFC7B6;
+}
+
+.error-card {
+  border-color: #365A32;
+}
+
+.prototype-footer {
+  margin-top: 32rpx;
+  color: #53714E;
+  font-size: 23rpx;
+  line-height: 1.6;
+  text-align: center;
+}

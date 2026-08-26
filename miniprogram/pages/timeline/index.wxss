@@ -1,6 +1,7 @@
 .timeline {
   height: calc(100vh - 330rpx);
   margin-top: 20rpx;
+  scroll-snap-type: y proximity;
 }
 
 .tag-filter {
@@ -44,13 +45,13 @@
 .timeline-item {
   display: flex;
   min-height: 168rpx;
-  opacity: 0.72;
-  transition: opacity 160ms ease, transform 160ms ease;
+  opacity: 0.56;
+  scroll-snap-align: center;
+  transition: opacity 140ms ease;
 }
 
 .timeline-item.is-current {
   opacity: 1;
-  transform: translateX(6rpx);
 }
 
 .date-axis {
@@ -76,6 +77,16 @@
   height: 18rpx;
   background: #365A32;
   border-radius: 50%;
+  transform: scale(0.82);
+  transition: transform 140ms ease;
+}
+
+.timeline-item.is-current .axis-dot {
+  transform: scale(1.22);
+}
+
+.timeline-item.is-current .date-axis {
+  color: #365A32;
 }
 
 .axis-line {
@@ -94,6 +105,15 @@
   background: #F0EEE5;
   border: 2rpx solid #BFC7B6;
   border-radius: 18rpx;
+  transform: scale(0.975);
+  transform-origin: left center;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.timeline-item.is-current .timeline-card {
+  background: #E6E6DB;
+  border-color: #53714E;
+  transform: translateX(8rpx) scale(1);
 }
 
 .timeline-head {
